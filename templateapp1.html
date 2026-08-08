@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Staff Transfer Application</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:"Inter", Arial, sans-serif;
+    background:#0b0b0b;
+    color:#fff;
+}
+
+header{
+    position:sticky;
+    top:0;
+    background:rgba(18,18,18,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #222;
+    padding:16px 24px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:28px 20px;
+}
+
+h1{
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:18px;
+}
+
+.section{
+    background:#141414;
+    border:1px solid #222;
+    border-radius:10px;
+    padding:16px;
+    margin-bottom:12px;
+}
+
+.label{
+    font-size:12px;
+    color:#aaa;
+    margin-bottom:8px;
+    display:block;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    background:#111;
+    border:1px solid #222;
+    border-radius:6px;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#1a1a1a;
+    border:1px solid #2c2c2c;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2a2a2a;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <a href="http://sites.google.com/view/therookielarp/please-ignore/apply" style="text-decoration:none; color:inherit;">
+        <strong>The Rookie I LARP | Applications</strong>
+    </a>
+</header>
+<div class="container">
+
+<h1>Staff Transfer Application</h1>
+
+<div class="section"><span class="label">Discord Username</span><input id="q1" placeholder="Answer"></div>
+<div class="section"><span class="label">Server + Rank</span><input id="q2" placeholder="Answer"></div>
+<div class="section"><span class="label">Why are you leaving?</span><textarea id="q3" placeholder="Answer"></textarea></div>
+<div class="section"><span class="label">Staff duration</span><input id="q4" placeholder="Answer"></div>
+<div class="section"><span class="label">ERLC moderation experience</span><input id="q5" placeholder="Answer"></div>
+<div class="section"><span class="label">WWWKB example</span><textarea id="q6" placeholder="Answer"></textarea></div>
+<div class="section"><span class="label">Handling RDM</span><textarea id="q7" placeholder="Answer"></textarea></div>
+<div class="section"><span class="label">Staff abuse response</span><textarea id="q8" placeholder="Answer"></textarea></div>
+<div class="section"><span class="label">Handling arguments</span><textarea id="q9" placeholder="Answer"></textarea></div>
+<div class="section"><span class="label">FRP meaning + example</span><textarea id="q10" placeholder="Answer"></textarea></div>
+<div class="section"><span class="label">Handling mass VDM</span><textarea id="q11" placeholder="Answer"></textarea></div>
+<div class="section"><span class="label">Start at lower rank?</span><input id="q12" placeholder="Answer"></div>
+<div class="section"><span class="label">Weekly activity + timezone</span><input id="q13" placeholder="Answer"></div>
+<div class="section"><span class="label">Bans / warnings</span><input id="q14" placeholder="Answer"></div>
+<div class="section"><span class="label">Anything else</span><textarea id="q15" placeholder="Answer"></textarea></div>
+
+<button id="submitBtn" onclick="submitForm()">Submit Application</button>
+
+</div>
+
+<script>
+
+async function submitForm(){
+
+const btn = document.getElementById("submitBtn");
+btn.innerText = "Submitting...";
+btn.disabled = true;
+
+const data = {};
+for(let i=1;i<=15;i++){
+    data["q"+i] = document.getElementById("q"+i).value || "N/A";
+}
+
+try{
+
+const res = await fetch("https://discord.com/api/webhooks/1520703666099585189/GFbAAH72NYmNBYruYwRW4vHdEmEFwmS92--6b6h0rjrb3jEoehnBQ4jS-1VMR0xhwF0F",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+embeds:[{
+title:"New Staff Transfer Application",
+color:3447003,
+fields:[
+{name:"Discord Username",value:data.q1},
+{name:"Server + Rank",value:data.q2},
+{name:"Why Leaving",value:data.q3},
+{name:"Staff Duration",value:data.q4},
+{name:"ERLC Experience",value:data.q5},
+{name:"WWWKB Example",value:data.q6},
+{name:"RDM Handling",value:data.q7},
+{name:"Staff Abuse",value:data.q8},
+{name:"Arguments",value:data.q9},
+{name:"FRP",value:data.q10},
+{name:"Mass VDM",value:data.q11},
+{name:"Lower Rank",value:data.q12},
+{name:"Activity",value:data.q13},
+{name:"Punishments",value:data.q14},
+{name:"Extra",value:data.q15}
+]
+}]
+})
+});
+
+if(!res.ok){
+throw new Error("Discord rejected webhook");
+}
+
+btn.innerText = "Submitted ✓";
+
+}catch(err){
+console.log(err);
+btn.innerText = "Failed ❌";
+btn.disabled = false;
+alert("Webhook failed. Check console or URL.");
+}
+
+}
+
+</script>
+
+</body>
+</html>
