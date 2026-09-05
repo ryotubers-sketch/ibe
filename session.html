@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server Session</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+    }
+
+    .card {
+      width: min(90%, 500px);
+      padding: 30px;
+      text-align: center;
+      background: #1f2937;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    p {
+      color: #d1d5db;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 10px;
+      background: #5865f2;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #4752c4;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 15px;
+      min-height: 22px;
+    }
+
+    .success {
+      color: #4ade80;
+    }
+
+    .error {
+      color: #f87171;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Server Session</h1>
+
+    <p>
+      Click the button below to announce that the server is available.
+    </p>
+
+    <button id="sendButton">
+      Send Server Session
+    </button>
+
+    <div id="status"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // PUT YOUR DISCORD WEBHOOK URL HERE
+    // ==========================================
+
+    const WEBHOOK_URL = "YOUR_WEBHOOK_URL_HERE";
+
+
+    // ==========================================
+    // DISCORD MESSAGE
+    // ==========================================
+
+    const payload = {
+      flags: 32768,
+
+      allowed_mentions: {
+        parse: ["everyone"]
+      },
+
+      components: [
+        {
+          type: 10,
+          content: "@everyone"
+        },
+
+        {
+          type: 17,
+          spoiler: false,
+
+          components: [
+            {
+              type: 12,
+
+              items: [
+                {
+                  media: {
+                    url: "https://media.discordapp.net/attachments/1540580606872780851/1540580768890355822/ASRPBanner.png?ex=6a9cee25&is=6a9b9ca5&hm=d166e27cda47274608cb4877f1fb35a84dd6bd9678d38602a941cabe61608312&=&format=webp&quality=lossless"
+                  }
+                }
+              ]
+            },
+
+            {
+              type: 10,
+              content: "# <:ASRPLogo:1469161162321956935> ⎸ Server Session!"
+            },
+
+            {
+              type: 14,
+              spacing: 2
+            },
+
+            {
+              type: 10,
+              content:
+                "## Our Server is now available!\\n" +
+                "### `🌿` - Server Info\\n" +
+                "Server Name: `Arkansas State Roleplay I Strict I VC Only`\\n" +
+                "Server Owner `fredyjava`\\n" +
+                "Join Code: `ASTATERPVC`\\n\\n"
+            },
+
+            {
+              type: 1,
+
+              components: [
+                {
+                  type: 2,
+                  style: 5,
+                  label: "Quick Join",
+
+                  emoji: {
+                    id: "1510476466004037642",
+                    name: "RobloxGameIcon",
+                    animated: false
+                  },
+
+                  url: "https://erlc.gg/join/ASTATERPVC"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+
+    // ==========================================
+    // SEND WEBHOOK
+    // ==========================================
+
+    const button = document.getElementById("sendButton");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+
+      button.disabled = true;
+      status.textContent = "Sending...";
+      status.className = "";
+
+      try {
+
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Discord returned HTTP ${response.status}`
+          );
+        }
+
+        status.textContent = "✓ Server session sent successfully!";
+        status.className = "success";
+
+      } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+          "✕ Failed to send the server session.";
+
+        status.className = "error";
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+    });
+  </script>
+
+</body>
+</html>
